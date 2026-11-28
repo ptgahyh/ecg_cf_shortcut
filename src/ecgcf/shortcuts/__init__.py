@@ -1,0 +1,1 @@
+"""ecgcf.shortcuts"""

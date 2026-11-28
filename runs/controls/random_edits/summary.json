@@ -1,0 +1,53 @@
+{
+  "E1": {
+    "n_classifiers": 1,
+    "flip_white_pgd": 0.0,
+    "flip_inband_pgd": 0.0011111111111111111,
+    "flip_white_diffusion": 0.0011111111111111111,
+    "flip_inband_diffusion": 0.0011111111111111111,
+    "flip_white_3x_diffusion": 0.013333333333333334,
+    "flip_inband_3x_diffusion": 0.005555555555555556,
+    "max_flip_white_pgd": 0.0,
+    "max_flip_inband_pgd": 0.0011111111111111111,
+    "max_flip_white_diffusion": 0.0011111111111111111,
+    "max_flip_inband_diffusion": 0.0011111111111111111,
+    "max_flip_white_3x_diffusion": 0.013333333333333334,
+    "max_flip_inband_3x_diffusion": 0.005555555555555556,
+    "cf_flip_diffusion": 1.0,
+    "cf_flip_pgd": 1.0
+  },
+  "E2": {
+    "n_classifiers": 60,
+    "flip_white_pgd": 0.0022037037037037034,
+    "flip_inband_pgd": 0.0024629629629629624,
+    "flip_white_diffusion": 0.003962962962962962,
+    "flip_inband_diffusion": 0.004166666666666667,
+    "flip_white_3x_diffusion": 0.016722222222222225,
+    "flip_inband_3x_diffusion": 0.016722222222222225,
+    "max_flip_white_pgd": 0.006666666666666667,
+    "max_flip_inband_pgd": 0.012222222222222223,
+    "max_flip_white_diffusion": 0.011111111111111112,
+    "max_flip_inband_diffusion": 0.015555555555555555,
+    "max_flip_white_3x_diffusion": 0.042222222222222223,
+    "max_flip_inband_3x_diffusion": 0.03888888888888889,
+    "cf_flip_diffusion": 0.9740555555555556,
+    "cf_flip_pgd": 0.9997777777777778
+  },
+  "E3b": {
+    "n_classifiers": 20,
+    "flip_white_pgd": 0.0042361111111111115,
+    "flip_inband_pgd": 0.0035416666666666665,
+    "flip_white_diffusion": 0.006944444444444446,
+    "flip_inband_diffusion": 0.006458333333333334,
+    "flip_white_3x_diffusion": 0.024444444444444446,
+    "flip_inband_3x_diffusion": 0.023611111111111114,
+    "max_flip_white_pgd": 0.009722222222222222,
+    "max_flip_inband_pgd": 0.009722222222222222,
+    "max_flip_white_diffusion": 0.019444444444444445,
+    "max_flip_inband_diffusion": 0.016666666666666666,
+    "max_flip_white_3x_diffusion": 0.05138888888888889,
+    "max_flip_inband_3x_diffusion": 0.044444444444444446,
+    "cf_flip_diffusion": 0.99875,
+    "cf_flip_pgd": 1.0
+  }
+}

@@ -1,0 +1,43 @@
+# Real-data audit on PTB-XL (100 Hz, 12 leads, 5 diagnostic superclasses).
+# Classes (index): 0 NORM, 1 MI, 2 STTC, 3 CD, 4 HYP
+seed: 0
+device: auto
+data:
+  path: data/processed/ptbxl_100.npz
+  train_folds: [1, 2, 3, 4, 5, 6, 7, 8]
+  val_folds: [9]
+  test_folds: [10]
+shortcut: {enabled: false}
+classifier:
+  base: 32
+  blocks: [2, 2, 2, 2]
+  dropout: 0.2
+  epochs: 40
+  batch_size: 128
+  lr: 1.0e-3
+  wd: 1.0e-2
+  out: runs/ptbxl_clean/clf.pt
+diffusion:
+  base: 64
+  mults: [1, 2, 4]
+  n_res: 2
+  attn_levels: [2]
+  T: 1000
+  steps: 60000
+  batch_size: 64
+  lr: 2.0e-4
+  ema: 0.999
+  log_every: 500
+  out: runs/ptbxl_clean/diff.pt
+audit:
+  target: 1              # MI
+  variant: test_neutral  # = raw test set when no shortcut is planted
+  n_samples: 300
+  batch_size: 32
+  t_start: 250
+  n_steps: 20
+  scales: [0.5, 1.0, 2.0, 4.0]
+  band: [0.5, 40.0]
+  budget_max: 1.0
+  pgd_steps: 60
+  out: runs/ptbxl_clean/audit_MI

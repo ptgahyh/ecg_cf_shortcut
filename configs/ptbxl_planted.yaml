@@ -1,0 +1,46 @@
+# Planted-shortcut recovery on PTB-XL (experiment E2). Ground truth is known.
+seed: 0
+device: auto
+data:
+  path: data/processed/ptbxl_100.npz
+  train_folds: [1, 2, 3, 4, 5, 6, 7, 8]
+  val_folds: [9]
+  test_folds: [10]
+shortcut: {enabled: true, kind: baseline, strength: 0.3, rho: 0.9, target: 1}   # tied to MI
+classifier:
+  base: 32
+  blocks: [2, 2, 2, 2]
+  dropout: 0.2
+  epochs: 30
+  batch_size: 128
+  lr: 1.0e-3
+  wd: 1.0e-2
+  out: runs/ptbxl_planted/clf.pt
+diffusion:
+  base: 64
+  mults: [1, 2, 4]
+  n_res: 2
+  attn_levels: [2]
+  T: 1000
+  steps: 60000
+  batch_size: 64
+  lr: 2.0e-4
+  ema: 0.999
+  log_every: 500
+  out: runs/ptbxl_planted/diff.pt
+audit:
+  target: 1
+  variant: test_neutral
+  n_samples: 300
+  batch_size: 32
+  t_start: 250
+  n_steps: 20
+  scales: [0.5, 1.0, 2.0, 4.0]
+  band: [0.5, 40.0]
+  budget_max: 1.0
+  pgd_steps: 60
+  out: runs/ptbxl_planted/audit
+sweep:
+  rhos: [0.5, 0.7, 0.9, 1.0]
+  seeds: [0, 1, 2, 3, 4]   # run.py passes the same list explicitly
+  out: runs/ptbxl_planted_sweep

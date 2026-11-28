@@ -1,0 +1,12 @@
+numpy
+scipy
+pandas
+pyyaml
+scikit-learn
+matplotlib
+wfdb
+torch>=2.0
+pytest
+transformers>=4.40,<5   # HuBERT-ECG foundation-model follow-up only (run.py foundation)
+huggingface_hub
+safetensors

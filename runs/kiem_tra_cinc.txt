@@ -1,0 +1,10 @@
+Tong so ban ghi: 20539; lop: ['AF', 'IAVB', 'RBBB', 'LBBB', 'TAb']; nguon: ['Georgia', 'Chapman-Shaoxing']
+  Georgia: 10292 ban ghi, AF 5.52%
+  Chapman-Shaoxing: 10247 ban ghi, AF 17.37%
+RMS trung binh (mV): Georgia 0.1859, Chapman-Shaoxing 0.2311, Chapman-Shaoxing/Georgia = 1.243
+Cong suat 15-40 Hz trung binh: ti so Chapman-Shaoxing/Georgia = 1.913; ti so trung vi = 1.870
+Cap dang song giong het: 106 (cung nhan: 106); khac fold: 95
+  trong Georgia: 93
+  trong Chapman-Shaoxing: 13
+  train(1-8)/test(10) cua E2: 15 cap; train(1-6)/test(8-10) cua E3b: 41 cap
+  vi du: E00057-E00060, E00224-E00301, E00230-E00302, E00233-E00304, E00237-E00310

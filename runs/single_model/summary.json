@@ -1,0 +1,379 @@
+{
+  "rules": [
+    {
+      "scheme": "same",
+      "readout": "free_ser",
+      "label": "SER, diffusion CF",
+      "needs": "nothing",
+      "sens_reliant": 0.5375,
+      "n_reliant": 80,
+      "flag_weak": 0.15625,
+      "n_weak": 64,
+      "fpr_clean": 0.0625,
+      "n_clean": 48
+    },
+    {
+      "scheme": "same",
+      "readout": "pgd_free_ser",
+      "label": "SER, PGD CF",
+      "needs": "nothing",
+      "sens_reliant": 0.5875,
+      "n_reliant": 80,
+      "flag_weak": 0.140625,
+      "n_weak": 64,
+      "fpr_clean": 0.0625,
+      "n_clean": 48
+    },
+    {
+      "scheme": "same",
+      "readout": "br",
+      "label": "Band-restriction probe",
+      "needs": "nothing",
+      "sens_reliant": 0.75,
+      "n_reliant": 80,
+      "flag_weak": 0.390625,
+      "n_weak": 64,
+      "fpr_clean": 0.0625,
+      "n_clean": 48
+    },
+    {
+      "scheme": "same",
+      "readout": "gain",
+      "label": "Amplitude probe",
+      "needs": "nothing",
+      "sens_reliant": 0.4875,
+      "n_reliant": 80,
+      "flag_weak": 0.03125,
+      "n_weak": 64,
+      "fpr_clean": 0.0625,
+      "n_clean": 48
+    },
+    {
+      "scheme": "same",
+      "readout": "saliency_ser",
+      "label": "SER, saliency",
+      "needs": "nothing",
+      "sens_reliant": 0.525,
+      "n_reliant": 80,
+      "flag_weak": 0.109375,
+      "n_weak": 64,
+      "fpr_clean": 0.0625,
+      "n_clean": 48
+    },
+    {
+      "scheme": "same",
+      "readout": "ig_ser",
+      "label": "SER, Integrated Gradients",
+      "needs": "nothing",
+      "sens_reliant": 0.275,
+      "n_reliant": 80,
+      "flag_weak": 0.09375,
+      "n_weak": 64,
+      "fpr_clean": 0.0625,
+      "n_clean": 48
+    },
+    {
+      "scheme": "same",
+      "readout": "shap_ser",
+      "label": "SER, GradientSHAP",
+      "needs": "nothing",
+      "sens_reliant": 0.35,
+      "n_reliant": 80,
+      "flag_weak": 0.078125,
+      "n_weak": 64,
+      "fpr_clean": 0.0625,
+      "n_clean": 48
+    },
+    {
+      "scheme": "same",
+      "readout": "two_probes",
+      "label": "Band OR amplitude probe",
+      "needs": "nothing",
+      "sens_reliant": 0.9,
+      "n_reliant": 80,
+      "flag_weak": 0.390625,
+      "n_weak": 64,
+      "fpr_clean": 0.10416666666666667,
+      "n_clean": 48
+    },
+    {
+      "scheme": "same",
+      "readout": "probes_or_diffusion",
+      "label": "Band OR amplitude probe OR diffusion SER",
+      "needs": "nothing",
+      "sens_reliant": 0.9,
+      "n_reliant": 80,
+      "flag_weak": 0.40625,
+      "n_weak": 64,
+      "fpr_clean": 0.14583333333333334,
+      "n_clean": 48
+    },
+    {
+      "scheme": "transfer",
+      "readout": "free_ser",
+      "label": "SER, diffusion CF",
+      "needs": "nothing",
+      "sens_reliant": 0.4125,
+      "n_reliant": 80,
+      "flag_weak": 0.109375,
+      "n_weak": 64,
+      "fpr_clean": 0.020833333333333332,
+      "n_clean": 48
+    },
+    {
+      "scheme": "transfer",
+      "readout": "pgd_free_ser",
+      "label": "SER, PGD CF",
+      "needs": "nothing",
+      "sens_reliant": 0.3625,
+      "n_reliant": 80,
+      "flag_weak": 0.078125,
+      "n_weak": 64,
+      "fpr_clean": 0.041666666666666664,
+      "n_clean": 48
+    },
+    {
+      "scheme": "transfer",
+      "readout": "br",
+      "label": "Band-restriction probe",
+      "needs": "nothing",
+      "sens_reliant": 0.725,
+      "n_reliant": 80,
+      "flag_weak": 0.375,
+      "n_weak": 64,
+      "fpr_clean": 0.020833333333333332,
+      "n_clean": 48
+    },
+    {
+      "scheme": "transfer",
+      "readout": "gain",
+      "label": "Amplitude probe",
+      "needs": "nothing",
+      "sens_reliant": 0.5125,
+      "n_reliant": 80,
+      "flag_weak": 0.0625,
+      "n_weak": 64,
+      "fpr_clean": 0.0625,
+      "n_clean": 48
+    },
+    {
+      "scheme": "transfer",
+      "readout": "saliency_ser",
+      "label": "SER, saliency",
+      "needs": "nothing",
+      "sens_reliant": 0.325,
+      "n_reliant": 80,
+      "flag_weak": 0.0625,
+      "n_weak": 64,
+      "fpr_clean": 0.041666666666666664,
+      "n_clean": 48
+    },
+    {
+      "scheme": "transfer",
+      "readout": "ig_ser",
+      "label": "SER, Integrated Gradients",
+      "needs": "nothing",
+      "sens_reliant": 0.2125,
+      "n_reliant": 80,
+      "flag_weak": 0.09375,
+      "n_weak": 64,
+      "fpr_clean": 0.020833333333333332,
+      "n_clean": 48
+    },
+    {
+      "scheme": "transfer",
+      "readout": "shap_ser",
+      "label": "SER, GradientSHAP",
+      "needs": "nothing",
+      "sens_reliant": 0.3125,
+      "n_reliant": 80,
+      "flag_weak": 0.078125,
+      "n_weak": 64,
+      "fpr_clean": 0.041666666666666664,
+      "n_clean": 48
+    },
+    {
+      "scheme": "transfer",
+      "readout": "two_probes",
+      "label": "Band OR amplitude probe",
+      "needs": "nothing",
+      "sens_reliant": 0.8625,
+      "n_reliant": 80,
+      "flag_weak": 0.390625,
+      "n_weak": 64,
+      "fpr_clean": 0.0625,
+      "n_clean": 48
+    },
+    {
+      "scheme": "transfer",
+      "readout": "probes_or_diffusion",
+      "label": "Band OR amplitude probe OR diffusion SER",
+      "needs": "nothing",
+      "sens_reliant": 0.8625,
+      "n_reliant": 80,
+      "flag_weak": 0.40625,
+      "n_weak": 64,
+      "fpr_clean": 0.08333333333333333,
+      "n_clean": 48
+    },
+    {
+      "scheme": "zero",
+      "readout": "free_device_shift",
+      "label": "Device shift, diffusion CF > 0",
+      "needs": "source labels",
+      "sens_reliant": 0.9565217391304348,
+      "n_reliant": 23,
+      "flag_weak": 0.9090909090909091,
+      "n_weak": 22,
+      "fpr_clean": 0.4666666666666667,
+      "n_clean": 15
+    },
+    {
+      "scheme": "zero",
+      "readout": "pgd_free_device_shift",
+      "label": "Device shift, PGD CF > 0",
+      "needs": "source labels",
+      "sens_reliant": 1.0,
+      "n_reliant": 23,
+      "flag_weak": 0.9545454545454546,
+      "n_weak": 22,
+      "fpr_clean": 0.5333333333333333,
+      "n_clean": 15
+    }
+  ],
+  "by_type": [
+    {
+      "readout": "SER, diffusion CF",
+      "out-of-band_sens": 0.7894736842105263,
+      "out-of-band_n": 38,
+      "out-of-band_fpr": 0.13636363636363635,
+      "amplitude_sens": 0.0,
+      "amplitude_n": 19,
+      "amplitude_fpr": 0.0,
+      "source_sens": 0.5652173913043478,
+      "source_n": 23,
+      "source_fpr": 0.0
+    },
+    {
+      "readout": "Band-restriction probe",
+      "out-of-band_sens": 1.0,
+      "out-of-band_n": 38,
+      "out-of-band_fpr": 0.045454545454545456,
+      "amplitude_sens": 0.10526315789473684,
+      "amplitude_n": 19,
+      "amplitude_fpr": 0.0,
+      "source_sens": 0.8695652173913043,
+      "source_n": 23,
+      "source_fpr": 0.13333333333333333
+    },
+    {
+      "readout": "Amplitude probe",
+      "out-of-band_sens": 0.6052631578947368,
+      "out-of-band_n": 38,
+      "out-of-band_fpr": 0.0,
+      "amplitude_sens": 0.7368421052631579,
+      "amplitude_n": 19,
+      "amplitude_fpr": 0.0,
+      "source_sens": 0.08695652173913043,
+      "source_n": 23,
+      "source_fpr": 0.2
+    },
+    {
+      "readout": "Band OR amplitude probe",
+      "out-of-band_sens": 1.0,
+      "out-of-band_n": 38,
+      "out-of-band_fpr": 0.045454545454545456,
+      "amplitude_sens": 0.7368421052631579,
+      "amplitude_n": 19,
+      "amplitude_fpr": 0.0,
+      "source_sens": 0.8695652173913043,
+      "source_n": 23,
+      "source_fpr": 0.26666666666666666
+    },
+    {
+      "readout": "Band OR amplitude probe OR diffusion SER",
+      "out-of-band_sens": 1.0,
+      "out-of-band_n": 38,
+      "out-of-band_fpr": 0.13636363636363635,
+      "amplitude_sens": 0.7368421052631579,
+      "amplitude_n": 19,
+      "amplitude_fpr": 0.0,
+      "source_sens": 0.8695652173913043,
+      "source_n": 23,
+      "source_fpr": 0.26666666666666666
+    },
+    {
+      "readout": "SER, PGD CF",
+      "out-of-band_sens": 0.7368421052631579,
+      "out-of-band_n": 38,
+      "out-of-band_fpr": 0.0,
+      "amplitude_sens": 0.05263157894736842,
+      "amplitude_n": 19,
+      "amplitude_fpr": 0.0,
+      "source_sens": 0.782608695652174,
+      "source_n": 23,
+      "source_fpr": 0.2
+    },
+    {
+      "readout": "SER, saliency",
+      "out-of-band_sens": 0.631578947368421,
+      "out-of-band_n": 38,
+      "out-of-band_fpr": 0.0,
+      "amplitude_sens": 0.05263157894736842,
+      "amplitude_n": 19,
+      "amplitude_fpr": 0.0,
+      "source_sens": 0.7391304347826086,
+      "source_n": 23,
+      "source_fpr": 0.2
+    },
+    {
+      "readout": "SER, Integrated Gradients",
+      "out-of-band_sens": 0.5263157894736842,
+      "out-of-band_n": 38,
+      "out-of-band_fpr": 0.045454545454545456,
+      "amplitude_sens": 0.0,
+      "amplitude_n": 19,
+      "amplitude_fpr": 0.0,
+      "source_sens": 0.08695652173913043,
+      "source_n": 23,
+      "source_fpr": 0.13333333333333333
+    }
+  ],
+  "clean_median": {
+    "free_ser": {
+      "CinC ResNet1D": 0.070324396981578,
+      "PTB-XL Inception1D": 0.0581141716809416,
+      "PTB-XL ResNet1D": 0.0492328376442599
+    },
+    "pgd_free_ser": {
+      "CinC ResNet1D": 0.12411244346566705,
+      "PTB-XL Inception1D": 0.08279271217860205,
+      "PTB-XL ResNet1D": 0.1308071264828447
+    },
+    "br": {
+      "CinC ResNet1D": 0.2750499844551086,
+      "PTB-XL Inception1D": 0.38444302976131434,
+      "PTB-XL ResNet1D": 0.30715498328208923
+    },
+    "gain": {
+      "CinC ResNet1D": 1.0372119545936584,
+      "PTB-XL Inception1D": 1.464289665222168,
+      "PTB-XL ResNet1D": 1.1971209049224854
+    },
+    "saliency_ser": {
+      "CinC ResNet1D": 0.11985960150666365,
+      "PTB-XL Inception1D": 0.08804751239768235,
+      "PTB-XL ResNet1D": 0.12914904900997098
+    },
+    "ig_ser": {
+      "CinC ResNet1D": 0.16763143774926398,
+      "PTB-XL Inception1D": 0.13347694659609524,
+      "PTB-XL ResNet1D": 0.17329000453786855
+    },
+    "shap_ser": {
+      "CinC ResNet1D": 0.1569693163850744,
+      "PTB-XL Inception1D": 0.13429308118561833,
+      "PTB-XL ResNet1D": 0.16753356156521615
+    }
+  }
+}

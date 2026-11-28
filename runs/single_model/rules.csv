@@ -1,0 +1,21 @@
+scheme,readout,label,needs,sens_reliant,n_reliant,flag_weak,n_weak,fpr_clean,n_clean
+same,free_ser,"SER, diffusion CF",nothing,0.5375,80,0.15625,64,0.0625,48
+same,pgd_free_ser,"SER, PGD CF",nothing,0.5875,80,0.140625,64,0.0625,48
+same,br,Band-restriction probe,nothing,0.75,80,0.390625,64,0.0625,48
+same,gain,Amplitude probe,nothing,0.4875,80,0.03125,64,0.0625,48
+same,saliency_ser,"SER, saliency",nothing,0.525,80,0.109375,64,0.0625,48
+same,ig_ser,"SER, Integrated Gradients",nothing,0.275,80,0.09375,64,0.0625,48
+same,shap_ser,"SER, GradientSHAP",nothing,0.35,80,0.078125,64,0.0625,48
+same,two_probes,Band OR amplitude probe,nothing,0.9,80,0.390625,64,0.10416666666666667,48
+same,probes_or_diffusion,Band OR amplitude probe OR diffusion SER,nothing,0.9,80,0.40625,64,0.14583333333333334,48
+transfer,free_ser,"SER, diffusion CF",nothing,0.4125,80,0.109375,64,0.020833333333333332,48
+transfer,pgd_free_ser,"SER, PGD CF",nothing,0.3625,80,0.078125,64,0.041666666666666664,48
+transfer,br,Band-restriction probe,nothing,0.725,80,0.375,64,0.020833333333333332,48
+transfer,gain,Amplitude probe,nothing,0.5125,80,0.0625,64,0.0625,48
+transfer,saliency_ser,"SER, saliency",nothing,0.325,80,0.0625,64,0.041666666666666664,48
+transfer,ig_ser,"SER, Integrated Gradients",nothing,0.2125,80,0.09375,64,0.020833333333333332,48
+transfer,shap_ser,"SER, GradientSHAP",nothing,0.3125,80,0.078125,64,0.041666666666666664,48
+transfer,two_probes,Band OR amplitude probe,nothing,0.8625,80,0.390625,64,0.0625,48
+transfer,probes_or_diffusion,Band OR amplitude probe OR diffusion SER,nothing,0.8625,80,0.40625,64,0.08333333333333333,48
+zero,free_device_shift,"Device shift, diffusion CF > 0",source labels,0.9565217391304348,23,0.9090909090909091,22,0.4666666666666667,15
+zero,pgd_free_device_shift,"Device shift, PGD CF > 0",source labels,1.0,23,0.9545454545454546,22,0.5333333333333333,15

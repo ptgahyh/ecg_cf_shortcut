@@ -1,0 +1,45 @@
+# E3b: real recorder shortcut with controlled strength (induced recorder<->MI confounding) on PTB-XL.
+# Recorder A = CS-12 (source 0), B = CS100 (source 3). Ground truth = reliance gap (aligned vs conflict test sets).
+# Reuses the E1 diffusion prior (runs/ptbxl_clean/diff.pt, trained on folds 1-8); audit ECGs come from folds 9-10.
+seed: 0
+device: auto
+data:
+  path: data/processed/ptbxl_100.npz
+  train_folds: [1, 2, 3, 4, 5, 6]
+  val_folds: [7]
+  test_folds: [8, 9, 10]
+  confound: {sources: [0, 3], target: 1, rho: 0.5, train_folds: [1, 2, 3, 4, 5, 6], val_folds: [7],
+             test_folds: [8, 9, 10], audit_folds: [9, 10]}
+shortcut: {enabled: false}
+classifier:
+  base: 32
+  blocks: [2, 2, 2, 2]
+  dropout: 0.2
+  epochs: 40
+  batch_size: 128
+  lr: 1.0e-3
+  wd: 1.0e-2
+  out: runs/e3b_device/clf.pt
+diffusion:
+  base: 64
+  mults: [1, 2, 4]
+  n_res: 2
+  attn_levels: [2]
+  T: 1000
+  out: runs/ptbxl_clean/diff.pt     # E1 prior, reused (not retrained)
+audit:
+  target: 1
+  variant: test_audit    # 240 ECGs from folds 9-10, balanced recorder x MI
+  n_samples: 240
+  batch_size: 32
+  t_start: 250
+  n_steps: 20
+  scales: [0.5, 1.0, 2.0, 4.0]
+  band: [0.5, 40.0]
+  budget_max: 1.0
+  pgd_steps: 60
+  out: runs/e3b_device/audit
+sweep:
+  rhos: [0.5, 0.7, 0.9, 1.0]
+  seeds: [0, 1, 2, 3, 4]   # run.py passes the same list explicitly
+  out: runs/e3b_device

@@ -1,0 +1,23 @@
+# Second dataset (PhysioNet/CinC 2021: Georgia + Chapman-Shaoxing, 100 Hz). ONE diffusion prior for all
+# second-dataset experiments: trained with the three E2 artefacts each planted independently of the label.
+seed: 0
+device: auto
+data:
+  path: data/processed/cinc_100.npz
+  train_folds: [1, 2, 3, 4, 5, 6, 7, 8]
+  val_folds: [9]
+  test_folds: [10]
+shortcut: {enabled: false, prior_mix: [[baseline, 0.3], [hf, 0.06], [gain, 1.0]]}
+classifier: {out: runs/cinc/_unused.pt}
+diffusion:
+  base: 64
+  mults: [1, 2, 4]
+  n_res: 2
+  attn_levels: [2]
+  T: 1000
+  steps: 60000
+  batch_size: 64
+  lr: 2.0e-4
+  ema: 0.999
+  log_every: 500
+  out: runs/cinc/diff.pt
