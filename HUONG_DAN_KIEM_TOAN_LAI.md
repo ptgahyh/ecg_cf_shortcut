@@ -34,7 +34,6 @@ Nếu `free_flip` khác nhiều thì dừng lại và gửi ảnh chụp màn h�
 
 ## Xong thì gửi lại
 - `runs/reaudit/so_sanh.md` và `runs/reaudit/so_sanh.json` (bảng trước/sau của mọi sweep).
-- Hoặc chỉ cần nhắn "xong" khi chat đang liên kết với máy; Claude tự đọc các file `runs/...`.
 
 ## Code đã đổi
 - `src/ecgcf/audit/decompose.py`: thêm `READOUT_VERSION = 2`. Mỗi `results.json` mới có khoá `readout_version`, nên phân biệt được bản cũ và bản mới.

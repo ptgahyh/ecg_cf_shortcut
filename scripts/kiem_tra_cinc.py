@@ -4,7 +4,7 @@
 
 In ra: so ban ghi va ti le AF theo benh vien; chenh RMS va cong suat 15-40 Hz giua hai benh vien;
 so cap ban ghi co dang song giong het nhau (khac ten) va bao nhieu cap nam o hai fold khac nhau.
-Ket qua cung duoc ghi vao runs/kiem_tra_cinc.txt de gui lai cho Claude.
+Ket qua cung duoc ghi vao runs/kiem_tra_cinc.txt.
 """
 import hashlib
 import sys
