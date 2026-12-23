@@ -20,7 +20,9 @@ Recorder / site classifier, test AUROC: original 0.997, retrained on band-passed
 
 ## Paired change of the gap against the original classifiers (same rho and seed)
 
-| arm | mean change | classifiers with a smaller gap | Spearman of new gap with original gap |
-|---|---|---|---|
-| band-pass at test time | -0.144 | 15 / 20 | +0.95 |
-| retrained on band-passed ECGs | -0.148 | 16 / 20 | +0.95 |
+95% CI: 4,000 bootstrap samples of the classifiers, not stratified by rho.
+
+| arm | mean change | 95% CI | classifiers with a smaller gap | Spearman of new gap with original gap |
+|---|---|---|---|---|
+| band-pass at test time | -0.144 | [-0.211; -0.079] | 15 / 20 | +0.95 |
+| retrained on band-passed ECGs | -0.148 | [-0.223; -0.079] | 16 / 20 | +0.95 |

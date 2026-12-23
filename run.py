@@ -13,7 +13,7 @@
     python run.py more         -> mọi phần còn thiếu cho bài: e3b 5 seed, arch2, controls, prior2 (~1 ngày)
     python run.py arch2        -> kiến trúc thứ hai (Inception1D) cho E2 + E3b (~3 giờ)
     python run.py attr         -> baseline attribution (saliency, Integrated Gradients, SHAP) trên mọi classifier (~1-2 giờ GPU)
-    python run.py pooled       -> so sánh gộp 12 cấu hình (bootstrap phân tầng + không phân tầng), ~1 phút CPU
+    python run.py pooled       -> so sánh gộp 12 cấu hình (bootstrap phân tầng + không phân tầng) + thống kê bổ sung, ~2 phút CPU
     python run.py ablation     -> ablation t_start 150/400 trên 20 classifier E3b, không huấn luyện lại (~1,5 giờ)
     python run.py bandprobe    -> probe lọc dải 0,5-40 Hz trên mọi classifier (không nhãn, không cần prior), ~20-40 phút
     python run.py mitigate     -> lọc 0,5-40 Hz có xoá shortcut máy đo/bệnh viện không (lúc test + huấn luyện lại), ~30-60 phút/bộ
@@ -606,6 +606,7 @@ def step_single(a) -> None:
         if not done(p):
             raise StepFailed(f"Chưa có {p}. Chạy `python run.py attr` và `python run.py bandprobe` trước.")
     py("scripts/single_model.py")
+    py("scripts/sensitivity.py")
 
 
 def step_pooled(a) -> None:
@@ -615,6 +616,8 @@ def step_pooled(a) -> None:
     if not done(rows):
         raise StepFailed(f"Chưa có {rows}. Chạy `python run.py attr` trước.")
     py("scripts/pooled_bootstrap.py", "--rows", rows, *(["--n-boot", "200"] if a.quick else []))
+    if not a.quick:
+        py("scripts/extra_stats.py")
 
 
 
@@ -811,6 +814,7 @@ def step_reaudit(a) -> None:
     py("scripts/attribution_baseline.py", "--only", "runs/foundation", "--out", "runs/foundation/attribution_blur",
        "--chunk", "4", "--ig-baseline", "blur", *cpu)
     py("scripts/single_model.py")
+    py("scripts/sensitivity.py")
     py("scripts/pooled_bootstrap.py")
     py("scripts/extra_stats.py")
     py("scripts/foundation_report.py")

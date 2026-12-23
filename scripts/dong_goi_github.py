@@ -11,10 +11,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "_github_export.zip"
 
-CODE_FILES = ["run.py", "README.md", "requirements.txt", "pyproject.toml", ".gitignore",
+CODE_FILES = ["run.py", "README.md", "LICENSE", "requirements.txt", "pyproject.toml", ".gitignore",
               "0_CAI_DAT.bat", "1_CHUAN_BI_DU_LIEU.bat", "2_CHAY_E1_PTBXL.bat", "3_CHAY_E2_SWEEP.bat",
-              "4_CHAY_E3_LSO.bat", "5_KIEM_TOAN_LAI.bat", "HUONG_DAN_KIEM_TOAN_LAI.md",
-              "docs/METHOD.md", "docs/EXPERIMENTS.md"]
+              "4_CHAY_E3_LSO.bat", "5_KIEM_TOAN_LAI.bat", "HUONG_DAN_KIEM_TOAN_LAI.md"]
 CODE_DIRS = ["src/ecgcf", "scripts", "configs", "tests", "windows"]
 CODE_EXT = {".py", ".sh", ".yaml", ".yml", ".bat", ".md", ".txt", ".toml", ".cfg", ".json"}
 RESULT_EXT = {".json", ".csv", ".md", ".txt", ".jsonl"}

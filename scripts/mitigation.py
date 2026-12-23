@@ -123,13 +123,15 @@ def main():
         summ[f"conflict_{k}"] = dict(zip(map(str, rhos), m))
         L.append(f"| {name[k]} | " + " | ".join(f"{v:.3f}" for v in m) + " |")
     L += ["", "## Paired change of the gap against the original classifiers (same rho and seed)", "",
-          "| arm | mean change | classifiers with a smaller gap | Spearman of new gap with original gap |", "|---|---|---|---|"]
+          "95% CI: 4,000 bootstrap samples of the classifiers, not stratified by rho.", "",
+          "| arm | mean change | 95% CI | classifiers with a smaller gap | Spearman of new gap with original gap |", "|---|---|---|---|---|"]
     for k in arms[1:]:
         R = [r for r in rows if f"gap_{k}" in r]
         d = np.array([r[f"gap_{k}"] - r["gap_original"] for r in R])
         sp, _ = sweep_stats._spearman(np.array([r["gap_original"] for r in R]), np.array([r[f"gap_{k}"] for r in R]))
-        summ[f"change_{k}"] = {"mean": float(d.mean()), "n_smaller": int((d < 0).sum()), "n": len(d), "spearman": sp}
-        L.append(f"| {name[k]} | {d.mean():+.3f} | {(d < 0).sum()} / {len(d)} | {sp:+.2f} |")
+        ci = sweep_stats.mean_ci(d)
+        summ[f"change_{k}"] = {"mean": float(d.mean()), "ci95": ci, "n_smaller": int((d < 0).sum()), "n": len(d), "spearman": sp}
+        L.append(f"| {name[k]} | {d.mean():+.3f} | [{ci[0]:+.3f}; {ci[1]:+.3f}] | {(d < 0).sum()} / {len(d)} | {sp:+.2f} |")
     (out / "summary.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     save_json(summ, out / "summary.json")
     print("\n" + "\n".join(L) + f"\n\n[OK] {out}/summary.md")

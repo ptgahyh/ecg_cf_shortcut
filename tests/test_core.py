@@ -291,6 +291,16 @@ def test_pooled_bootstrap_spearman_and_ci():
         assert r["diffs"][k]["ci95"][0] > 0
 
 
+def test_mean_ci_contains_mean_and_is_reproducible():
+    from ecgcf.audit.sweep_stats import mean_ci
+    d = np.r_[np.zeros(10), -np.ones(10)]
+    lo, hi = mean_ci(d)
+    assert lo < d.mean() < hi and mean_ci(d) == [lo, hi]
+    se = d.std() / np.sqrt(len(d))
+    assert abs((hi - lo) / 2 - 1.96 * se) < 0.03
+    assert mean_ci(np.full(5, 0.3)) == pytest.approx([0.3, 0.3])
+
+
 def test_band_limit_and_band_probe_on_a_linear_model():
     from pathlib import Path
     import importlib.util

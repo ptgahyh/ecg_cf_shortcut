@@ -1,5 +1,6 @@
 # data and large artefacts (not redistributed)
-data/
+# keep the leading slash: "data/" would also exclude the package src/ecgcf/data/
+/data/
 *.pt
 *.npz
 *.npy
@@ -15,3 +16,6 @@ runs/quick/
 runs/smoke/
 runs/_truoc_sua_parseval/
 _github_export.zip
+# local notes and slides
+/docs/
+*.pptx

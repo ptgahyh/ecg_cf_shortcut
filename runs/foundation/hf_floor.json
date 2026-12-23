@@ -1,0 +1,62 @@
+{
+  "ResNet1D": {
+    "0.5": {
+      "with_noise": 0.19677244349994125,
+      "n_with": 24,
+      "without_noise": 0.01622087720678057,
+      "n_without": 24,
+      "near_boundary": 0.03577984592758776
+    },
+    "0.7": {
+      "with_noise": 0.3721902029500445,
+      "n_with": 24,
+      "without_noise": 0.02156581342417189,
+      "n_without": 24,
+      "near_boundary": 0.031224016470137745
+    },
+    "0.9": {
+      "with_noise": 0.5490145180175419,
+      "n_with": 24,
+      "without_noise": 0.031902831748133624,
+      "n_without": 24,
+      "near_boundary": 0.033671809104270756
+    },
+    "1.0": {
+      "with_noise": 0.7821309507569478,
+      "n_with": 24,
+      "without_noise": 0.08024064109881983,
+      "n_without": 24,
+      "near_boundary": 0.024136151428848108
+    }
+  },
+  "HuBERT": {
+    "0.5": {
+      "with_noise": 0.6129229557973446,
+      "n_with": 24,
+      "without_noise": 0.043156025896733306,
+      "n_without": 24,
+      "near_boundary": 0.027855019643284327
+    },
+    "0.7": {
+      "with_noise": 0.616553094547878,
+      "n_with": 24,
+      "without_noise": 0.04288816237026766,
+      "n_without": 24,
+      "near_boundary": 0.02530254542488773
+    },
+    "0.9": {
+      "with_noise": 0.6532947817000657,
+      "n_with": 24,
+      "without_noise": 0.042288256604677166,
+      "n_without": 24,
+      "near_boundary": 0.02341710625122456
+    },
+    "1.0": {
+      "with_noise": 0.7881065536140687,
+      "n_with": 24,
+      "without_noise": 0.04272848010147718,
+      "n_without": 24,
+      "near_boundary": 0.022648329065725194
+    }
+  }
+}

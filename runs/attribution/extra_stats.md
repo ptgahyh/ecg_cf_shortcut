@@ -11,15 +11,24 @@
 | saliency | +0.04 | [-0.47; +0.31] | PTB-XL ResNet1D / gain |
 | IG | -0.26 | [-0.73; -0.09] | PTB-XL Inception1D / device |
 | SHAP | -0.41 | [-0.76; -0.16] | PTB-XL Inception1D / device |
+| band restriction | +0.38 | [+0.11; +0.53] | PTB-XL Inception1D / gain |
+| amplitude | +0.18 | [-0.35; +0.36] | PTB-XL ResNet1D / device |
 
 ## Pooled difference, diffusion minus method (mean Spearman over settings)
 
 | method | difference | 95% CI | bootstrap p | Holm p |
 |---|---|---|---|---|
-| PGD | +0.14 | [+0.03; +0.23] | 0.007 | 0.007 |
-| saliency | +0.17 | [+0.06; +0.28] | 0.002 | 0.003 |
-| IG | +0.44 | [+0.31; +0.57] | 0.000 | 0.001 |
-| SHAP | +0.39 | [+0.27; +0.52] | 0.000 | 0.001 |
+| PGD | +0.14 | [+0.03; +0.23] | 0.0070 | 0.007 |
+| saliency | +0.17 | [+0.06; +0.28] | 0.0015 | 0.003 |
+| IG | +0.44 | [+0.31; +0.57] | 0.0005 | 0.002 |
+| SHAP | +0.39 | [+0.27; +0.52] | 0.0005 | 0.002 |
+
+## Band-restriction probe against the diffusion SER
+
+| sweeps | n | probe, mean | SER, mean | difference | 95% CI | probe, worst | 95% CI | SER, worst | 95% CI |
+|---|---|---|---|---|---|---|---|---|---|
+| out-of-band | 6 | +0.95 | +0.86 | +0.08 | [+0.03; +0.15] | +0.94 | [+0.87; +0.96] | +0.72 | [+0.41; +0.87] |
+| source | 3 | +0.74 | +0.77 | -0.03 | [-0.15; +0.11] | +0.52 | [+0.11; +0.82] | +0.62 | [+0.26; +0.83] |
 
 ## Edit size as a confounder (Spearman with the reliance gap)
 

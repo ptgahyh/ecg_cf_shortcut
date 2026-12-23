@@ -7,6 +7,9 @@
 3. Edit size as a confounder: partial Spearman of SER with the reliance gap controlling for the classifier's
    median relative edit size (counterfactual methods only; attributions have no edit size).
 4. Per-rho means of the reliance gap and the main read-outs for every sweep (tables of Results).
+5. If runs/band_probe/band_probe_rows.csv exists: worst-setting CI of the two label-free probes, and the
+   band-restriction probe against the diffusion SER over the out-of-band and the source sweeps. These use the
+   same bootstrap samples as 1-2.
 
     python scripts/extra_stats.py                      # writes runs/attribution/extra_stats.{md,json}
 """
@@ -22,6 +25,8 @@ from scipy.stats import rankdata, spearmanr
 
 METHODS = {"diffusion": "free_ser", "PGD": "pgd_free_ser", "saliency": "saliency_ser", "IG": "ig_ser",
            "SHAP": "shap_ser"}
+PROBES = {"band restriction": "br", "amplitude": "gain"}
+FAMILIES = {"out-of-band": ("baseline", "hf"), "source": ("device", "site")}
 
 
 def sp(a, b) -> float:
@@ -65,6 +70,7 @@ def load(rows_path: Path, root: Path) -> pd.DataFrame:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rows", default="runs/attribution/attribution_rows.csv")
+    ap.add_argument("--probe-rows", default="runs/band_probe/band_probe_rows.csv")
     ap.add_argument("--root", default=".", help="repo root that holds the runs/ folders named in --rows")
     ap.add_argument("--n-boot", type=int, default=4000)
     ap.add_argument("--seed", type=int, default=0)
@@ -72,32 +78,52 @@ def main():
     a = ap.parse_args()
     root = Path(a.root)
     d = load(root / a.rows, root)
+    probes = {}
+    if (root / a.probe_rows).exists():
+        b = pd.read_csv(root / a.probe_rows)[["folder", "rho", "seed", *PROBES.values()]]
+        d = d.merge(b, on=["folder", "rho", "seed"], how="left", validate="one_to_one")
+        probes = PROBES
     groups = [(k, g.reset_index(drop=True)) for k, g in d.groupby(["setting", "kind"], sort=True)]
     names = list(METHODS)
 
     # 1-2. bootstrap of per-setting Spearman (stratified by rho)
-    point = {m: np.array([sp(g.reliance_gap, g[c]) for _, g in groups]) for m, c in METHODS.items()}
+    readouts = {**METHODS, **probes}
+    point = {m: np.array([sp(g.reliance_gap, g[c]) for _, g in groups]) for m, c in readouts.items()}
     rng = np.random.default_rng(a.seed)
-    boot = {m: np.empty((a.n_boot, len(groups))) for m in names}
+    boot = {m: np.empty((a.n_boot, len(groups))) for m in readouts}
     strata = [[np.flatnonzero(g.rho.values == r) for r in np.unique(g.rho.values)] for _, g in groups]
     for b in range(a.n_boot):
         for k, (_, g) in enumerate(groups):
             idx = np.concatenate([rng.choice(s, len(s)) for s in strata[k]])
             gap = g.reliance_gap.values[idx]
-            for m, c in METHODS.items():
+            for m, c in readouts.items():
                 boot[m][b, k] = sp(gap, g[c].values[idx])
     worst = {m: {"point": float(point[m].min()),
                  "ci95": [float(v) for v in np.percentile(np.nanmin(boot[m], 1), [2.5, 97.5])],
-                 "setting": " / ".join(groups[int(np.argmin(point[m]))][0])} for m in names}
+                 "setting": " / ".join(groups[int(np.argmin(point[m]))][0])} for m in readouts}
     diffs, pvals = {}, {}
     for m in names[1:]:
         dd = np.nanmean(boot["diffusion"], 1) - np.nanmean(boot[m], 1)
-        p = float(min(1.0, 2 * min(np.mean(dd <= 0), np.mean(dd >= 0))))
+        # two-sided bootstrap p; 2 / n_boot is the smallest value that n_boot samples can resolve
+        p = float(min(1.0, max(2 * min(np.mean(dd <= 0), np.mean(dd >= 0)), 2.0 / a.n_boot)))
         diffs[m] = {"diff": float(point["diffusion"].mean() - point[m].mean()),
                     "ci95": [float(v) for v in np.percentile(dd, [2.5, 97.5])], "p_boot": p}
-        pvals[m] = max(p, 1.0 / a.n_boot)
+        pvals[m] = p
     for m, ph in holm(pvals).items():
         diffs[m]["p_holm"] = ph
+
+    # 5. band-restriction probe against the diffusion SER, by family of shortcuts
+    versus = {}
+    if probes:
+        q = lambda v: [float(x) for x in np.percentile(v, [2.5, 97.5])]
+        for fam, kinds in FAMILIES.items():
+            i = [k for k, (key, _) in enumerate(groups) if key[1] in kinds]
+            P, S = boot["band restriction"][:, i], boot["diffusion"][:, i]
+            p0, s0 = point["band restriction"][i], point["diffusion"][i]
+            versus[fam] = {"n_sweeps": len(i), "br_mean": float(p0.mean()), "ser_mean": float(s0.mean()),
+                           "diff": float(p0.mean() - s0.mean()), "diff_ci95": q(np.nanmean(P, 1) - np.nanmean(S, 1)),
+                           "br_worst": float(p0.min()), "br_worst_ci95": q(np.nanmin(P, 1)),
+                           "ser_worst": float(s0.min()), "ser_worst_ci95": q(np.nanmin(S, 1))}
 
     # 3. edit size as a confounder
     conf = []
@@ -121,14 +147,23 @@ def main():
          "(classifiers resampled within each rho level), seed " + str(a.seed) + ".", "",
          "## Worst setting (minimum per-setting Spearman of SER with the reliance gap)", "",
          "| method | worst Spearman | 95% CI of the minimum | worst setting |", "|---|---|---|---|"]
-    for m in names:
+    for m in readouts:
         w = worst[m]
         L.append(f"| {m} | {w['point']:+.2f} | [{w['ci95'][0]:+.2f}; {w['ci95'][1]:+.2f}] | {w['setting']} |")
     L += ["", "## Pooled difference, diffusion minus method (mean Spearman over settings)", "",
           "| method | difference | 95% CI | bootstrap p | Holm p |", "|---|---|---|---|---|"]
     for m in names[1:]:
         x = diffs[m]
-        L.append(f"| {m} | {x['diff']:+.2f} | [{x['ci95'][0]:+.2f}; {x['ci95'][1]:+.2f}] | {x['p_boot']:.3f} | {x['p_holm']:.3f} |")
+        L.append(f"| {m} | {x['diff']:+.2f} | [{x['ci95'][0]:+.2f}; {x['ci95'][1]:+.2f}] | {x['p_boot']:.4f} | {x['p_holm']:.3f} |")
+    if versus:
+        c = lambda v: f"[{v[0]:+.2f}; {v[1]:+.2f}]"
+        L += ["", "## Band-restriction probe against the diffusion SER", "",
+              "| sweeps | n | probe, mean | SER, mean | difference | 95% CI | probe, worst | 95% CI | SER, worst | 95% CI |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
+        for fam, v in versus.items():
+            L.append(f"| {fam} | {v['n_sweeps']} | {v['br_mean']:+.2f} | {v['ser_mean']:+.2f} | {v['diff']:+.2f} | "
+                     f"{c(v['diff_ci95'])} | {v['br_worst']:+.2f} | {c(v['br_worst_ci95'])} | {v['ser_worst']:+.2f} | "
+                     f"{c(v['ser_worst_ci95'])} |")
     L += ["", "## Edit size as a confounder (Spearman with the reliance gap)", "",
           "| setting | n | diff: size | diff: SER | diff: SER, size partialled out | PGD: size | PGD: SER | PGD: SER, size partialled out |",
           "|---|---|---|---|---|---|---|---|"]
@@ -141,7 +176,7 @@ def main():
     out = root / a.out
     out.parent.mkdir(parents=True, exist_ok=True)
     out.with_suffix(".md").write_text("\n".join(L) + "\n", encoding="utf-8")
-    out.with_suffix(".json").write_text(json.dumps({"worst": worst, "pooled": diffs,
+    out.with_suffix(".json").write_text(json.dumps({"worst": worst, "pooled": diffs, "probe_vs_diffusion": versus,
                                                     "confounder": conf.to_dict("records"), "per_rho": per_rho},
                                                    indent=2, default=float), encoding="utf-8")
     print("\n".join(L))

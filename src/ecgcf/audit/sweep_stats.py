@@ -105,6 +105,14 @@ def summarize(rows: list[dict], n_boot: int = 2000, seed: int = 0) -> dict:
     return out
 
 
+def mean_ci(d, n_boot: int = 4000, seed: int = 0) -> list[float]:
+    """95% percentile bootstrap CI of the mean of d, resampling all values together (no strata)."""
+    d = np.asarray(d, float)
+    rng = np.random.default_rng(seed)
+    b = d[rng.integers(0, len(d), (n_boot, len(d)))].mean(1)
+    return [float(v) for v in np.percentile(b, [2.5, 97.5])]
+
+
 def print_summary(s: dict) -> None:
     print(f"[sweep] {s['n_classifiers']} classifiers. Spearman with reliance gap (primary metrics first):")
     for k, v in s["metrics"].items():

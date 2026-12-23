@@ -64,5 +64,14 @@ for model,rows in res.items():
     for rv in [0.5,1.0]:
         m=rho==rv
         hi=xa>0.01
+        assert (m&hi).any() and (m&~hi).any()
         print(f'  rho {rv}: edit hf share, ECG with artefact {h[m&hi].mean():.3f} (n={int((m&hi).sum())}), without {h[m&~hi].mean():.3f} (n={int((m&~hi).sum())})')
 np.save(f'{R}/foundation/hf_floor_res.npy',res,allow_pickle=True)
+# small summary for Fig. S3: share of the change above 40 Hz on ECGs with / without the planted noise
+summary={}
+for model,rows in res.items():
+    xa=np.concatenate([r['xart'] for r in rows]); h=np.concatenate([r['hf_each'] for r in rows]); rho=np.concatenate([[r['rho']]*r['n'] for r in rows])
+    summary[model]={str(q): {'with_noise': float(h[(rho==q)&(xa>0.01)].mean()), 'n_with': int(((rho==q)&(xa>0.01)).sum()),
+                             'without_noise': float(h[(rho==q)&(xa<=0.01)].mean()), 'n_without': int(((rho==q)&(xa<=0.01)).sum()),
+                             'near_boundary': float(np.mean([r['near'] for r in rows if r['rho']==q]))} for q in [0.5,0.7,0.9,1.0]}
+json.dump(summary,open(f'{R}/foundation/hf_floor.json','w'),indent=2)

@@ -9,7 +9,7 @@ Two modes:
   phys : guidance gradient and final edit projected onto the physiological subspace
          (see constraints.py).
 
-Design choices (see docs/METHOD.md):
+Design choices:
   * guidance is back-propagated through the classifier only (the U-Net's eps is treated as
     constant, straight-through on x_t -> x0_hat) which is ~10x cheaper than DiME-style full
     back-prop and sufficient for small edits;

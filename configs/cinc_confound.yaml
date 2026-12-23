@@ -28,7 +28,7 @@ diffusion:
   out: runs/cinc/diff.pt     # second-dataset prior (folds 1-8)
 audit:
   target: 0
-  variant: test_audit    # 240 ECGs from folds 9-10, balanced recorder x MI
+  variant: test_audit    # 240 ECGs from folds 9-10, balanced hospital x AF
   n_samples: 240
   batch_size: 32
   t_start: 250

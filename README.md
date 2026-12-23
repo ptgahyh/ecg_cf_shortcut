@@ -1,7 +1,7 @@
 # ecg_cf_shortcut — a ground-truth benchmark for auditing shortcut learning in ECG classifiers
 
 Code for *Ground-truth benchmark for auditing shortcut learning in ECG classifiers: counterfactuals,
-probes and attribution maps* (manuscript in preparation).
+probes and attribution maps*.
 
 **Question.** Does an ECG classifier decide from physiology (QRS, ST, T) or from acquisition traces
 (baseline wander, high-frequency noise, amplifier gain, recorder, hospital)? And which audit tools can tell?
@@ -17,20 +17,22 @@ method ranks that reliance.
 | Read-outs | SER (label-free share of the edit outside 0.5–40 Hz or along gain), planted share, device shift, beat-locked share |
 | Replication | 2 datasets (PTB-XL, target MI; PhysioNet/CinC 2021 Georgia + Chapman-Shaoxing, target AF) × 2 architectures (ResNet1D, Inception1D) × 2 diffusion priors; **192 audited classifiers**, plus 32 fine-tuned HuBERT-ECG models as a further test |
 
-**Main findings** (numbers as in manuscript v17)
+**Main findings**
 
-1. Each audit family missed at least one shortcut type. Minimal counterfactual changes missed the gain
-   shortcut, which an amplitude probe detected (Spearman 0.90–0.93).
+1. Without prior knowledge of the shortcut, no audit method detected every type. Minimal counterfactual changes
+   and label-free attribution scores largely missed the gain shortcut, which an amplitude probe detected (Spearman
+   0.90–0.93); the probes detected the hospital shortcut only in part.
 2. If the source is known, device shift and saliency aligned with a source classifier gave the highest
    correlations (0.89–0.96), but a positive device shift also appeared in about half of the clean classifiers.
 3. Without labels, the shortcut edit ratio (SER) of diffusion counterfactuals ranked classifiers most robustly
    (mean Spearman over 12 sweeps 0.79, worst sweep 0.53 [95% CI 0.22, 0.68]; worst sweep for PGD 0.09).
    Diffusion − PGD +0.14 [0.03, 0.23] when resampling within ρ; the lower bound is 0.01 without
-   stratification. Integrated Gradients and GradientSHAP failed in several sweeps; their maps put 70% and 63%
+   stratification. Integrated Gradients and GradientSHAP each failed in five of the 12 sweeps; their maps put 70% and 63%
    of their energy within ±120 ms of the R peaks (saliency 34%).
 4. A band-restriction probe (0.5–40 Hz) and the amplitude probe need only forward passes. Together they
    flagged 90% of reliant classifiers at 10% false positives, but 27% false positives on clean recorder/hospital
-   classifiers; they also worked for HuBERT-ECG. Exploratory (added after the main results).
+   classifiers. The band-restriction probe also worked for HuBERT-ECG, which does not respond to gain.
+   Exploratory (added after the main results).
 5. A 0.5–40 Hz band-pass removed about half of the recorder shortcut and little of the hospital shortcut.
 
 Negative results are reported: the originally proposed Constraint Cost did not follow reliance; diffusion does
@@ -43,7 +45,7 @@ most 1.5 points.
 python -m venv .venv && source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install torch --index-url https://download.pytorch.org/whl/cu128   # pick the build for your CUDA
 pip install -r requirements.txt && pip install -e .
-python -m pytest tests -q                                   # 28 tests, about 2 min on CPU
+python -m pytest tests -q                                   # 29 tests, about 1 min on CPU
 ```
 
 The HuBERT-ECG follow-up also needs `transformers`, `huggingface_hub` and `safetensors` (in requirements.txt,
@@ -77,14 +79,16 @@ Every step is resumable (finished parts are skipped; diffusion training resumes 
 | Second dataset (CinC 2021, AF) | `python run.py d2 --cinc-root <dir>` | ~1 day | `runs/cinc/` |
 | Second diffusion prior | `python run.py prior2` | 15–20 h | `runs/prior2/` |
 | Attribution baselines (192 classifiers) | `python run.py attr` | 1–2 h | `runs/attribution/` |
-| Pooled 12-configuration bootstrap | `python run.py pooled` | ~1 min (CPU) | `runs/attribution/pooled_bootstrap_ser.md` |
+| Pooled 12-configuration bootstrap; worst-sweep, probe and Holm statistics | `python run.py pooled` | ~2 min (CPU) | `runs/attribution/pooled_bootstrap_ser.md`, `runs/attribution/extra_stats.md` |
 | t_start ablation (150, 400) on E3b | `python run.py ablation` | ~1.5 h | `runs/ablation/tstart_summary.md` |
 | Band-restriction probe (label-free, no prior; exploratory) | `python run.py bandprobe` | 20–40 min | `runs/band_probe/summary.md` |
 | Mitigation by a 0.5–40 Hz band-pass on E3b (test-time + retrained; follow-up) | `python run.py mitigate` | 30–60 min per dataset | `runs/mitigation/*/summary.md` |
-| Single-model PASS / FAIL from clean reference classifiers | `python run.py single` | seconds (CPU) | `runs/single_model/summary.md` |
+| Single-model PASS / FAIL from clean reference classifiers; sensitivity analyses | `python run.py single` | seconds (CPU) | `runs/single_model/summary.md`, `runs/sensitivity/summary.md` |
 | Foundation model HuBERT-ECG (pretrained Transformer): E3b + planted hf, all read-outs (follow-up) | `python run.py foundation` | 6–9 h | `runs/foundation/report.md` |
 | HuBERT-ECG tables S17/S19 (4,000 bootstrap samples, within ρ and without strata) | `python scripts/foundation_report.py` and `python scripts/foundation_report.py --fm-attr runs/foundation/attribution_blur/attribution_rows.csv --name report_ig_blur` | ~1 min (CPU) | `runs/foundation/report*.md/json` |
+| Figures of the paper (every value is read from `runs/`) | `python scripts/paper_figures.py --out figures` | ~1 min (CPU) | `figures/fig1` … `figS3` (.png, .pdf) |
 | Robustness tables | `python scripts/robustness_report.py` | seconds | `runs/robustness/summary.md` |
+| All audits again from the saved classifiers and priors, then every report | `python run.py reaudit` | 15–20 h | the folders above, `runs/reaudit/` |
 
 Every sweep folder contains `sweep_rows.csv` (one row per classifier: ρ, seed, reliance gap, every read-out)
 and `sweep_summary.json`.
@@ -109,9 +113,11 @@ src/ecgcf/
   audit/                   decompose.py (read-outs), baselines.py (PGD), sweep_stats.py, metrics.py
   pipeline.py              training, audit, sweeps
 scripts/                   attribution_baseline.py, invariance_probe.py, random_edit_control.py,
-                           pooled_bootstrap.py, extra_stats.py, band_probe.py, mitigation.py, single_model.py, foundation_report.py, ablation_report.py, prepare_cinc2021.py, robustness_report.py, ...
+                           pooled_bootstrap.py, extra_stats.py, band_probe.py, mitigation.py,
+                           single_model.py, sensitivity.py, foundation_report.py, ablation_report.py,
+                           paper_figures.py, prepare_cinc2021.py, robustness_report.py, ...
 tests/                     unit tests
-runs/                      per-classifier results (json/csv/md) of every experiment; see below
+runs/                      per-classifier results (json/csv/md) of every experiment; see above
 ```
 
 The `*.bat` files and `scripts/run_*.sh` are first-week helpers kept for reference; use `run.py`.

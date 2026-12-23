@@ -7,7 +7,9 @@ for the two CNNs of the main study:
   2. how well each audit read-out ranks reliance: Spearman(read-out, G) with a 95% bootstrap CI resampled
      within rho, and AUROC separating rho = 0.9 from rho = 0.5;
   3. out-of-sample single-model decisions: PASS / FAIL thresholds fixed on the 48 clean (rho = 0.5) CNN
-     classifiers of the main study, applied unchanged to the new architecture (scripts/single_model.py rule).
+     classifiers of the main study, applied unchanged to the new architecture (scripts/single_model.py rule);
+  4. the same scores for the high-frequency classifiers audited on one fixed set of ECGs, if those audits exist
+     (<fm>/sweep_hf_fixedset, written by `python run.py reaudit`).
 
     python scripts/foundation_report.py                         # -> runs/foundation/report.md, report.json
     python scripts/foundation_report.py --fm runs/quick/foundation
@@ -36,6 +38,7 @@ READOUTS = [  # column, label, which shortcut kinds it is meant for (None = all)
     ("pgd_free_device_shift", "Device shift, PGD CF", ("device", "site")),
     ("saliency_device_align", "Device alignment, saliency", ("device", "site")),
 ]
+FIXED_SET = ("free_ser", "pgd_free_ser", "free_planted_share", "pgd_free_planted_share")
 RULE_MEMBERS = {"br": "Band-restriction probe", "gain": "Amplitude probe", "free_ser": "SER, diffusion CF",
                 "pgd_free_ser": "SER, PGD CF", "saliency_ser": "SER, saliency"}
 G_RELIANT = 0.25
@@ -60,6 +63,7 @@ def score(df: pd.DataFrame, col: str, n_boot: int, rng=None) -> dict:
 
     lo/hi: classifiers resampled within each rho level (as in the paper, Tables S17/S19).
     lo_u/hi_u: resampled without rho strata (sensitivity analysis, Table S19).
+    within: Spearman over the rho levels of each seed.
     Each cell uses its own generator (seed 0 within rho, seed 1 without strata), so a CI does not depend on
     which cells were computed before it; this reproduces the v17 tables exactly (paper submit/v17/nguon_build/ana17.py).
     The `rng` argument is kept for backward compatibility and ignored.
@@ -82,7 +86,9 @@ def score(df: pd.DataFrame, col: str, n_boot: int, rng=None) -> dict:
     lo, hi = np.nanpercentile(boots, [2.5, 97.5])
     lo_u, hi_u = np.nanpercentile(boots_u, [2.5, 97.5])
     auc = auroc(d[d.rho == 0.9][col], d[d.rho == 0.5][col])  # same contrast as the paper: rho = 0.9 vs rho = 0.5
-    return {"sp": sp, "lo": float(lo), "hi": float(hi), "lo_u": float(lo_u), "hi_u": float(hi_u), "auc": auc, "n": len(d)}
+    within = [spearman(s[col], s.reliance_gap) for _, s in df.dropna(subset=[col]).groupby("seed")]
+    return {"sp": sp, "lo": float(lo), "hi": float(hi), "lo_u": float(lo_u), "hi_u": float(hi_u), "auc": auc, "n": len(d),
+            "within": within}
 
 
 def load_rows(attr_csv: Path, band_csv: Path) -> pd.DataFrame:
@@ -160,6 +166,20 @@ def main():
             out["scores"][f"{kind} / {col}"] = rec
         L.append("")
 
+    # 4. the high-frequency classifiers audited again on one fixed set of ECGs
+    fixed = root / "sweep_hf_fixedset/sweep_rows.csv"
+    if fixed.exists():
+        fx = pd.read_csv(fixed)
+        lbl = {c: l for c, l, _ in READOUTS}
+        out["fixed_set"] = {f"hf / {c}": score(fx, c, a.n_boot) for c in FIXED_SET}
+        L += ["### hf, all classifiers audited on the same ECGs", "",
+              "| read-out | HuBERT-ECG | 95% CI without strata | within seed |", "|---|---|---|---|"]
+        for c in FIXED_SET:
+            s = out["fixed_set"][f"hf / {c}"]
+            L.append(f"| {lbl[c]} | {s['sp']:+.2f} [{s['lo']:+.2f}, {s['hi']:+.2f}] / {s['auc']:.2f} | "
+                     f"[{s['lo_u']:+.2f}, {s['hi_u']:+.2f}] | " + ", ".join(f"{w:.2f}" for w in s["within"]) + " |")
+        L.append("")
+
     # 3. single-model decisions with thresholds frozen on the CNN clean references
     if not main_rows.empty:
         clean = main_rows[main_rows.rho == 0.5]
@@ -189,7 +209,7 @@ def main():
     (root / f"{a.name}.json").write_text(json.dumps(out, indent=2, default=float), encoding="utf-8")
     fm.to_csv(root / ("rows.csv" if a.name == "report" else f"{a.name}_rows.csv"), index=False)
     print("\n".join(L))
-    print(f"\n[OK] {root}/report.md")
+    print(f"\n[OK] {root}/{a.name}.md")
 
 
 if __name__ == "__main__":

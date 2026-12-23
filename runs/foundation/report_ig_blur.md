@@ -46,6 +46,15 @@ Spearman with a 95% bootstrap CI (resampled within ρ, 4000×); AUROC separates 
 | Planted share, PGD CF | +0.70 [+0.44, +0.91] / 0.89 | +0.91 [+0.83, +0.98] / 1.00 | +0.95 [+0.93, +0.99] / 1.00 |
 | Planted share, saliency | +0.66 [+0.38, +0.91] / 0.78 | +0.91 [+0.83, +0.98] / 1.00 | +0.95 [+0.93, +0.99] / 1.00 |
 
+### hf, all classifiers audited on the same ECGs
+
+| read-out | HuBERT-ECG | 95% CI without strata | within seed |
+|---|---|---|---|
+| SER, diffusion CF | +0.89 [+0.79, +0.99] / 1.00 | [+0.54, +1.00] | 1.00, 0.80, 0.80 |
+| SER, PGD CF | +0.84 [+0.74, +0.96] / 1.00 | [+0.42, +0.97] | 1.00, 0.80, 0.80 |
+| Planted share, diffusion CF | +0.88 [+0.79, +0.96] / 1.00 | [+0.54, +1.00] | 1.00, 0.80, 0.80 |
+| Planted share, PGD CF | +0.85 [+0.74, +0.97] / 1.00 | [+0.44, +0.98] | 1.00, 0.80, 0.80 |
+
 ## 3. Single-model PASS / FAIL with thresholds frozen on the 48 clean CNN classifiers
 
 Reliant: G ≥ 0.25 (n = 17); clean: ρ = 0.5 (n = 8).

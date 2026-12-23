@@ -1,0 +1,405 @@
+{
+  "correlations": [
+    {
+      "setting": "CinC ResNet1D",
+      "kind": "baseline",
+      "n": 12,
+      "n_without_rho1": 9,
+      "free_ser": 0.7202797202797203,
+      "free_ser_without_rho1": 0.33333333333333337,
+      "pgd_free_ser": 0.5384615384615385,
+      "pgd_free_ser_without_rho1": -0.08333333333333334,
+      "br": 0.9580419580419581,
+      "br_without_rho1": 0.9166666666666666,
+      "gain": 0.7552447552447553,
+      "gain_without_rho1": 0.41666666666666663,
+      "br_sz": 0.9860139860139862,
+      "gain_sz": 0.7902097902097903,
+      "br_flip": 0.8161133356141735,
+      "gain_flip": 0.3572684988525566,
+      "logit_sd": 0.7622377622377624
+    },
+    {
+      "setting": "CinC ResNet1D",
+      "kind": "gain",
+      "n": 12,
+      "n_without_rho1": 9,
+      "free_ser": 0.7972027972027973,
+      "free_ser_without_rho1": 0.5666666666666667,
+      "pgd_free_ser": 0.6153846153846154,
+      "pgd_free_ser_without_rho1": 0.8499999999999999,
+      "br": 0.5944055944055945,
+      "br_without_rho1": 0.15,
+      "gain": 0.9020979020979022,
+      "gain_without_rho1": 0.8166666666666667,
+      "br_sz": 0.6573426573426573,
+      "gain_sz": 0.9440559440559443,
+      "br_flip": 0.37577246958399785,
+      "gain_flip": 0.8111888111888113,
+      "logit_sd": 0.23076923076923078
+    },
+    {
+      "setting": "CinC ResNet1D",
+      "kind": "hf",
+      "n": 12,
+      "n_without_rho1": 9,
+      "free_ser": 0.8951048951048951,
+      "free_ser_without_rho1": 0.7999999999999999,
+      "pgd_free_ser": 0.965034965034965,
+      "pgd_free_ser_without_rho1": 0.9333333333333332,
+      "br": 0.9370629370629372,
+      "br_without_rho1": 0.9,
+      "gain": 0.8461538461538463,
+      "gain_without_rho1": 0.7,
+      "br_sz": 0.9440559440559443,
+      "gain_sz": 0.8741258741258742,
+      "br_flip": 0.8651501883978578,
+      "gain_flip": 0.7670764828304892,
+      "logit_sd": 0.5244755244755246
+    },
+    {
+      "setting": "CinC ResNet1D",
+      "kind": "site",
+      "n": 20,
+      "n_without_rho1": 15,
+      "free_ser": 0.6240601503759398,
+      "free_ser_without_rho1": 0.47142857142857136,
+      "pgd_free_ser": 0.2857142857142857,
+      "pgd_free_ser_without_rho1": 0.28571428571428564,
+      "br": 0.5157894736842105,
+      "br_without_rho1": 0.125,
+      "gain": 0.20601503759398496,
+      "gain_without_rho1": -0.028571428571428564,
+      "br_sz": 0.5819548872180451,
+      "gain_sz": -0.4270676691729323,
+      "br_flip": 0.07447229936660006,
+      "gain_flip": -0.447536699569417,
+      "logit_sd": 0.3413533834586466
+    },
+    {
+      "setting": "PTB-XL Inception1D",
+      "kind": "baseline",
+      "n": 12,
+      "n_without_rho1": 9,
+      "free_ser": 0.9155156597651983,
+      "free_ser_without_rho1": 0.8166666666666667,
+      "pgd_free_ser": 0.8591762345488785,
+      "pgd_free_ser_without_rho1": 0.6833333333333333,
+      "br": 0.9507278005253984,
+      "br_without_rho1": 0.9,
+      "gain": 0.6690306744437988,
+      "gain_without_rho1": 0.2333333333333333,
+      "br_sz": 0.9577702286774383,
+      "gain_sz": 0.514097255098919,
+      "br_flip": 0.8943883753090784,
+      "gain_flip": 0.21517056034358328,
+      "logit_sd": 0.8380489500927584
+    },
+    {
+      "setting": "PTB-XL Inception1D",
+      "kind": "device",
+      "n": 20,
+      "n_without_rho1": 15,
+      "free_ser": 0.8451127819548873,
+      "free_ser_without_rho1": 0.7214285714285712,
+      "pgd_free_ser": 0.8616541353383457,
+      "pgd_free_ser_without_rho1": 0.7392857142857142,
+      "br": 0.8962406015037594,
+      "br_without_rho1": 0.7714285714285712,
+      "gain": 0.2706766917293233,
+      "gain_without_rho1": -0.20357142857142854,
+      "br_sz": 0.9609022556390976,
+      "gain_sz": -0.003007518796992481,
+      "br_flip": 0.9299194826384363,
+      "gain_flip": -0.23710967315710302,
+      "logit_sd": 0.42105263157894735
+    },
+    {
+      "setting": "PTB-XL Inception1D",
+      "kind": "gain",
+      "n": 12,
+      "n_without_rho1": 9,
+      "free_ser": 0.5314685314685316,
+      "free_ser_without_rho1": -0.09999999999999999,
+      "pgd_free_ser": 0.5244755244755246,
+      "pgd_free_ser_without_rho1": 0.06666666666666667,
+      "br": 0.37762237762237766,
+      "br_without_rho1": -0.4666666666666666,
+      "gain": 0.9300699300699302,
+      "gain_without_rho1": 0.8499999999999999,
+      "br_sz": -0.6643356643356644,
+      "gain_sz": 0.9790209790209792,
+      "br_flip": -0.46046334209320994,
+      "gain_flip": 0.9580419580419581,
+      "logit_sd": 0.6853146853146854
+    },
+    {
+      "setting": "PTB-XL Inception1D",
+      "kind": "hf",
+      "n": 12,
+      "n_without_rho1": 9,
+      "free_ser": 0.8531468531468532,
+      "free_ser_without_rho1": 0.65,
+      "pgd_free_ser": 0.9370629370629372,
+      "pgd_free_ser_without_rho1": 0.8499999999999999,
+      "br": 0.9370629370629372,
+      "br_without_rho1": 0.8499999999999999,
+      "gain": 0.5384615384615385,
+      "gain_without_rho1": -0.09999999999999999,
+      "br_sz": 0.9510489510489512,
+      "gain_sz": 0.44055944055944063,
+      "br_flip": 0.9580419580419581,
+      "gain_flip": 0.6923076923076924,
+      "logit_sd": 0.6783216783216784
+    },
+    {
+      "setting": "PTB-XL ResNet1D",
+      "kind": "baseline",
+      "n": 20,
+      "n_without_rho1": 15,
+      "free_ser": 0.8597217606854515,
+      "free_ser_without_rho1": 0.6892857142857142,
+      "pgd_free_ser": 0.6867243810199626,
+      "pgd_free_ser_without_rho1": 0.2571428571428571,
+      "br": 0.9642723510050296,
+      "br_without_rho1": 0.9214285714285713,
+      "gain": 0.8221136346712147,
+      "gain_without_rho1": 0.5785714285714285,
+      "br_sz": 0.9650245135253144,
+      "gain_sz": 0.6761941057359763,
+      "br_flip": 0.9695145586922658,
+      "gain_flip": 0.7715469120027736,
+      "logit_sd": 0.8364047225566247
+    },
+    {
+      "setting": "PTB-XL ResNet1D",
+      "kind": "device",
+      "n": 20,
+      "n_without_rho1": 15,
+      "free_ser": 0.8390977443609022,
+      "free_ser_without_rho1": 0.6499999999999999,
+      "pgd_free_ser": 0.5639097744360902,
+      "pgd_free_ser_without_rho1": 0.1964285714285714,
+      "br": 0.806015037593985,
+      "br_without_rho1": 0.5535714285714285,
+      "gain": 0.1789473684210526,
+      "gain_without_rho1": -0.175,
+      "br_sz": 0.9263157894736842,
+      "gain_sz": 0.07969924812030074,
+      "br_flip": 0.8700580400459841,
+      "gain_flip": 0.18305117206162266,
+      "logit_sd": -0.08571428571428572
+    },
+    {
+      "setting": "PTB-XL ResNet1D",
+      "kind": "gain",
+      "n": 20,
+      "n_without_rho1": 15,
+      "free_ser": 0.6812030075187969,
+      "free_ser_without_rho1": 0.25357142857142856,
+      "pgd_free_ser": 0.09473684210526315,
+      "pgd_free_ser_without_rho1": 0.1857142857142857,
+      "br": 0.6285714285714286,
+      "br_without_rho1": 0.16428571428571426,
+      "gain": 0.9278195488721804,
+      "gain_without_rho1": 0.8642857142857141,
+      "br_sz": -0.024060150375939848,
+      "gain_sz": 0.9518796992481202,
+      "br_flip": -0.11555243966108382,
+      "gain_flip": 0.9691500109979747,
+      "logit_sd": 0.7263157894736841
+    },
+    {
+      "setting": "PTB-XL ResNet1D",
+      "kind": "hf",
+      "n": 20,
+      "n_without_rho1": 15,
+      "free_ser": 0.9428571428571428,
+      "free_ser_without_rho1": 0.8999999999999999,
+      "pgd_free_ser": 0.9428571428571428,
+      "pgd_free_ser_without_rho1": 0.8892857142857141,
+      "br": 0.9398496240601503,
+      "br_without_rho1": 0.9178571428571428,
+      "gain": 0.9037593984962405,
+      "gain_without_rho1": 0.7999999999999999,
+      "br_sz": 0.9593984962406013,
+      "gain_sz": 0.724812030075188,
+      "br_flip": 0.9699248120300751,
+      "gain_flip": 0.7965401089815338,
+      "logit_sd": 0.8105263157894737
+    }
+  ],
+  "mean": {
+    "free_ser": 0.7920642537267596,
+    "free_ser_without_rho1": 0.5626984126984126,
+    "pgd_free_ser": 0.6562660313699624,
+    "pgd_free_ser_without_rho1": 0.487797619047619,
+    "br": 0.7921385100949805,
+    "br_without_rho1": 0.5586309523809524,
+    "gain": 0.6625325271879806,
+    "gain_without_rho1": 0.39603174603174596,
+    "br_sz": 0.6834526578770097,
+    "gain_sz": 0.5453815981900506,
+    "br_flip": 0.5956116448305112,
+    "gain_flip": 0.4863913195735396,
+    "logit_sd": 0.5640921990295609
+  },
+  "rules": [
+    {
+      "probes": "raw",
+      "references": "same setting",
+      "reliant": [
+        72,
+        80
+      ],
+      "weak": [
+        25,
+        64
+      ],
+      "clean": [
+        5,
+        48
+      ],
+      "clean source": [
+        4,
+        15
+      ]
+    },
+    {
+      "probes": "raw",
+      "references": "other settings",
+      "reliant": [
+        69,
+        80
+      ],
+      "weak": [
+        25,
+        64
+      ],
+      "clean": [
+        3,
+        48
+      ],
+      "clean source": [
+        3,
+        15
+      ]
+    },
+    {
+      "probes": "divided by sigma_z",
+      "references": "same setting",
+      "reliant": [
+        77,
+        80
+      ],
+      "weak": [
+        33,
+        64
+      ],
+      "clean": [
+        5,
+        48
+      ],
+      "clean source": [
+        0,
+        15
+      ]
+    },
+    {
+      "probes": "divided by sigma_z",
+      "references": "other settings",
+      "reliant": [
+        77,
+        80
+      ],
+      "weak": [
+        29,
+        64
+      ],
+      "clean": [
+        4,
+        48
+      ],
+      "clean source": [
+        1,
+        15
+      ]
+    },
+    {
+      "probes": "flip rate",
+      "references": "same setting",
+      "reliant": [
+        76,
+        80
+      ],
+      "weak": [
+        22,
+        64
+      ],
+      "clean": [
+        4,
+        48
+      ],
+      "clean source": [
+        2,
+        15
+      ]
+    },
+    {
+      "probes": "flip rate",
+      "references": "other settings",
+      "reliant": [
+        71,
+        80
+      ],
+      "weak": [
+        20,
+        64
+      ],
+      "clean": [
+        3,
+        48
+      ],
+      "clean source": [
+        1,
+        15
+      ]
+    }
+  ],
+  "cutoffs": [
+    {
+      "G_min": 0.1,
+      "n": 126,
+      "raw": 0.746031746031746,
+      "divided by sigma_z": 0.8174603174603174
+    },
+    {
+      "G_min": 0.15,
+      "n": 107,
+      "raw": 0.8130841121495327,
+      "divided by sigma_z": 0.8785046728971962
+    },
+    {
+      "G_min": 0.2,
+      "n": 89,
+      "raw": 0.8651685393258427,
+      "divided by sigma_z": 0.9325842696629213
+    },
+    {
+      "G_min": 0.25,
+      "n": 80,
+      "raw": 0.9,
+      "divided by sigma_z": 0.9625
+    }
+  ],
+  "same_sweep": {
+    "free_ser": {
+      "reliant": 0.8375,
+      "clean": 0.25
+    },
+    "br": {
+      "reliant": 0.875,
+      "clean": 0.25
+    }
+  }
+}
