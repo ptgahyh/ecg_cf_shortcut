@@ -86,6 +86,7 @@ Every step is resumable (finished parts are skipped; diffusion training resumes 
 | Single-model PASS / FAIL from clean reference classifiers; sensitivity analyses | `python run.py single` | seconds (CPU) | `runs/single_model/summary.md`, `runs/sensitivity/summary.md` |
 | Foundation model HuBERT-ECG (pretrained Transformer): E3b + planted hf, all read-outs (follow-up) | `python run.py foundation` | 6–9 h | `runs/foundation/report.md` |
 | HuBERT-ECG tables S17/S19 (4,000 bootstrap samples, within ρ and without strata) | `python scripts/foundation_report.py` and `python scripts/foundation_report.py --fm-attr runs/foundation/attribution_blur/attribution_rows.csv --name report_ig_blur` | ~1 min (CPU) | `runs/foundation/report*.md/json` |
+| Extra checks: shuffling within ρ, duplicate CinC recordings, amplitude probe on the HYP output, prior that never saw the artefact (exploratory) | `python scripts/extra_checks.py shuffle` (also `duplicates`, `hyp`, `prior`, `report`) | ~1 min each; `prior` ~1 h (GPU) | `runs/extra_checks/` |
 | Figures of the paper (every value is read from `runs/`) | `python scripts/paper_figures.py --out figures` | ~1 min (CPU) | `figures/fig1` … `figS3` (.png, .pdf) |
 | Robustness tables | `python scripts/robustness_report.py` | seconds | `runs/robustness/summary.md` |
 | All audits again from the saved classifiers and priors, then every report | `python run.py reaudit` | 15–20 h | the folders above, `runs/reaudit/` |
@@ -114,7 +115,7 @@ src/ecgcf/
   pipeline.py              training, audit, sweeps
 scripts/                   attribution_baseline.py, invariance_probe.py, random_edit_control.py,
                            pooled_bootstrap.py, extra_stats.py, band_probe.py, mitigation.py,
-                           single_model.py, sensitivity.py, foundation_report.py, ablation_report.py,
+                           single_model.py, sensitivity.py, extra_checks.py, foundation_report.py, ablation_report.py,
                            paper_figures.py, prepare_cinc2021.py, robustness_report.py, ...
 tests/                     unit tests
 runs/                      per-classifier results (json/csv/md) of every experiment; see above

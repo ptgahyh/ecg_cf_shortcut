@@ -1,0 +1,16 @@
+{
+  "n_classifiers": 17,
+  "ap_HYP": [
+    2.910172462463379,
+    4.207887649536133
+  ],
+  "ap_MI": [
+    1.0063049793243408,
+    2.0445425510406494
+  ],
+  "largest_clean_ap_MI": {
+    "PTB-XL ResNet1D": 3.0541439056396484,
+    "PTB-XL Inception1D": 2.478768110275269
+  },
+  "HYP_above_largest_clean_MI": 15
+}

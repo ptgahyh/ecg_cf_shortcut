@@ -1,0 +1,48 @@
+{
+  "spearman_G_rho": {
+    "mean": 0.9698519177751305,
+    "min": 0.953947083225262,
+    "max": 0.9784921095801633
+  },
+  "diffusion_ser": {
+    "observed": 0.7920642537267598,
+    "shuffled_mean": 0.7750740904176626,
+    "shuffled_95": [
+      0.7535461189108736,
+      0.7965826684220213
+    ],
+    "share_at_least_observed": 0.06125
+  },
+  "band_restriction_probe": {
+    "observed": 0.7921385100949806,
+    "shuffled_mean": 0.7809583714358136,
+    "shuffled_95": [
+      0.7608716946802432,
+      0.8010222721110744
+    ],
+    "share_at_least_observed": 0.1435
+  },
+  "amplitude_probe": {
+    "observed": 0.6625325271879807,
+    "shuffled_mean": 0.670471908339705,
+    "shuffled_95": [
+      0.6462610511208225,
+      0.6943602384271206
+    ],
+    "share_at_least_observed": 0.7435
+  },
+  "diffusion_flip_rate_baseline_wander_rho1": {
+    "ptbxl_planted_sweep": {
+      "mean": 0.6993333333333334,
+      "min": 0.5166666666666667
+    },
+    "arch2/sweep_baseline": {
+      "mean": 0.6744444444444445,
+      "min": 0.5633333333333334
+    },
+    "cinc/sweep_baseline": {
+      "mean": 0.688888888888889,
+      "min": 0.5966666666666667
+    }
+  }
+}
